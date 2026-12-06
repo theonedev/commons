@@ -1,5 +1,8 @@
 package io.onedev.commons.utils.command;
 
+import static java.nio.charset.StandardCharsets.UTF_8;
+
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
@@ -180,6 +183,15 @@ public class Commandline implements Serializable {
 
 	}
 		
+	/**
+	 * Run the command, check its exit code, and return its UTF-8 stdout with surrounding whitespace stripped.
+	 */
+	public String executeAndGetOutput() {
+		var stdout = new ByteArrayOutputStream();
+		execute(stdout, null).checkReturnCode();
+		return stdout.toString(UTF_8).strip();
+	}
+
 	/**
 	 * Various streams passed in will be closed after calling this method
 	 *
